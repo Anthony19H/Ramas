@@ -1,3 +1,104 @@
-body { font-family: sans-serif; background-color: #f4f4f4; color: #333; padding: 20px; }
-.comando { background: white; padding: 15px; margin-bottom: 10px; border-left: 5px solid #2ecc71; border-radius: 4px; }
-h1 { color: #2c3e50; }
+/* Paleta Neón Cyberpunk */
+:root {
+    --fondo-oscuro: #050505;
+    --verde-neon: #39ff14;
+    --verde-brillo: #145c0a;
+    --texto-claro: #e0e0e0;
+    --tarjeta-bg: #121212;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: var(--fondo-oscuro); 
+    color: var(--texto-claro); 
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-bottom: 30px;
+}
+
+header h1 { 
+    color: var(--verde-neon); 
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* Efecto de resplandor neón */
+    text-shadow: 0 0 5px var(--verde-neon), 0 0 15px var(--verde-brillo);
+}
+
+header p {
+    color: var(--verde-brillo);
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Configuración en FILA (Usando el ID que ya tienes) */
+#contenedor {
+    display: flex;
+    flex-direction: row; /* Alineación horizontal */
+    flex-wrap: wrap;    /* Permite que bajen si no hay espacio */
+    justify-content: center;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.comando { 
+    background: var(--tarjeta-bg); 
+    padding: 25px; 
+    border: 2px solid var(--verde-brillo); 
+    border-radius: 15px;
+    /* Flex-basis define el ancho base de cada "caja" en la fila */
+    flex: 1 1 300px; 
+    max-width: 350px;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.05);
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse (Desktop) */
+.comando:hover {
+    border-color: var(--verde-neon);
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+    transform: translateY(-5px);
+}
+
+.comando h2 {
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--verde-neon);
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    text-shadow: 0 0 5px var(--verde-neon);
+}
+
+.comando p {
+    font-size: 0.95rem;
+    color: #b0b0b0;
+    line-height: 1.5;
+}
+
+/* --- Ajustes para Celulares (Responsive) --- */
+
+@media (max-width: 650px) {
+    #contenedor {
+        flex-direction: column; /* En pantallas pequeñas, vuelve a columna */
+        align-items: center;
+    }
+
+    .comando {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    header h1 {
+        font-size: 1.7rem;
+    }
+}
